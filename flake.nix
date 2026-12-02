@@ -108,7 +108,7 @@
 
       flake = {
         overlays.default = final: prev: {
-          lhzsh = self.packages.${final.system}.lhzsh;
+          lhzsh = self.packages.${final.stdenv.hostPlatform.system}.lhzsh;
         };
 
         nixosModules.default =
@@ -127,8 +127,8 @@
               enable = lib.mkEnableOption "LHZSH zsh configuration";
               package = lib.mkOption {
                 type = lib.types.package;
-                default = self.packages.${pkgs.system}.lhzsh;
-                defaultText = lib.literalExpression "inputs.lhzsh.packages.${pkgs.system}.lhzsh";
+                default = self.packages.${pkgs.stdenv.hostPlatform.system}.lhzsh;
+                defaultText = lib.literalExpression "inputs.lhzsh.packages.${pkgs.stdenv.hostPlatform.system}.lhzsh";
                 description = "LHZSH package to install and source for interactive zsh shells.";
               };
               dataDir = lib.mkOption {
@@ -141,7 +141,7 @@
             config = lib.mkIf cfg.enable {
               environment.systemPackages = [
                 package
-                pkgs.fastfetch.minimal
+                pkgs.fastfetch-unwrapped
                 # Normally installed by programs.zsh.enableCompletion, which we force off below.
                 pkgs.nix-zsh-completions
               ];
@@ -191,8 +191,8 @@
               enable = lib.mkEnableOption "LHZSH zsh configuration";
               package = lib.mkOption {
                 type = lib.types.package;
-                default = self.packages.${pkgs.system}.lhzsh;
-                defaultText = lib.literalExpression "inputs.lhzsh.packages.${pkgs.system}.lhzsh";
+                default = self.packages.${pkgs.stdenv.hostPlatform.system}.lhzsh;
+                defaultText = lib.literalExpression "inputs.lhzsh.packages.${pkgs.stdenv.hostPlatform.system}.lhzsh";
                 description = "LHZSH package to install and source for interactive zsh shells.";
               };
               dataDir = lib.mkOption {
@@ -205,7 +205,7 @@
             config = lib.mkIf cfg.enable {
               home.packages = [ package ];
               programs.fastfetch.enable = true;
-              programs.fastfetch.package = pkgs.fastfetch.minimal;
+              programs.fastfetch.package = pkgs.fastfetch-unwrapped;
               programs.zsh.enable = true;
               programs.zsh.initContent = lib.mkAfter ''
                 export LHZSH_DATA_DIR=${lib.escapeShellArg cfg.dataDir}
