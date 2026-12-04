@@ -52,41 +52,7 @@
     "root": {
       "inputs": {
         "flake-parts": "flake-parts",
-        "nixpkgs": "nixpkgs",
-        "zsh-completions": "zsh-completions",
-        "zsh-history-substring-search": "zsh-history-substring-search"
-      }
-    },
-    "zsh-completions": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1792130223,
-        "narHash": "sha256-H25tD8EAj7PRjGaUh8DDtMdSTRTAtzu4VS5Ka0ApCp0=",
-        "owner": "zsh-users",
-        "repo": "zsh-completions",
-        "rev": "989b23277ab33e8d5e82df6aed936e846db9d8b8",
-        "type": "github"
-      },
-      "original": {
-        "owner": "zsh-users",
-        "repo": "zsh-completions",
-        "type": "github"
-      }
-    },
-    "zsh-history-substring-search": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1789715484,
-        "narHash": "sha256-zJYTmlZy/b40dX1ZIeEo0/Vianm0Call04uwJDD1rYw=",
-        "owner": "zsh-users",
-        "repo": "zsh-history-substring-search",
-        "rev": "a0bdb0d47dbaba31dba2db7af8c48a5d9c74049a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "zsh-users",
-        "repo": "zsh-history-substring-search",
-        "type": "github"
+        "nixpkgs": "nixpkgs"
       }
     }
   },

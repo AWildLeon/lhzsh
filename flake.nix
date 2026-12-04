@@ -2,18 +2,12 @@
   description = "LHZSH zsh configuration";
 
   inputs = {
+    # The zsh plugins are git submodules under plugins/ (kept current by
+    # Dependabot); fetch `self` with them so the package can use them directly.
+    self.submodules = true;
+
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     flake-parts.url = "github:hercules-ci/flake-parts";
-
-    zsh-completions = {
-      url = "github:zsh-users/zsh-completions";
-      flake = false;
-    };
-
-    zsh-history-substring-search = {
-      url = "github:zsh-users/zsh-history-substring-search";
-      flake = false;
-    };
   };
 
   outputs =
@@ -21,8 +15,6 @@
       self,
       nixpkgs,
       flake-parts,
-      zsh-completions,
-      zsh-history-substring-search,
       ...
     }:
     flake-parts.lib.mkFlake { inherit inputs; } {
@@ -60,8 +52,8 @@
 
               mkdir -p "$out/share/lhzsh/bin" "$out/share/lhzsh/plugins"
               ln -s "$out/bin/lhzsh" "$out/share/lhzsh/bin/lhzsh"
-              ln -s ${zsh-completions} "$out/share/lhzsh/plugins/zsh-completions"
-              ln -s ${zsh-history-substring-search} "$out/share/lhzsh/plugins/zsh-history-substring-search"
+              ln -s ${./plugins/zsh-completions} "$out/share/lhzsh/plugins/zsh-completions"
+              ln -s ${./plugins/zsh-history-substring-search} "$out/share/lhzsh/plugins/zsh-history-substring-search"
 
               cp -R eza-config "$out/share/lhzsh/eza-config"
 
