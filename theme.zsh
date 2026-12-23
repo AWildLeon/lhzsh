@@ -15,7 +15,11 @@ my_custom_prompt_precmd() {
         symbol_color="$COLOR_ERROR"
     fi
 
-    PROMPT="%F{$COLOR_USER}${USER:-$(whoami)}%f%F{$COLOR_HOST}@${HOST%%.*} %f%F{$COLOR_PATH}%~ %f
+    # LHZSH_DEVICE is only set on Termux, see config.
+    local identity="%F{$COLOR_USER}${USER:-$(whoami)}%f%F{$COLOR_HOST}@${HOST%%.*} %f"
+    [[ -n "$LHZSH_DEVICE" ]] && identity="%F{$COLOR_HOST}$LHZSH_DEVICE %f"
+
+    PROMPT="$identity%F{$COLOR_PATH}%~ %f
 %F{$symbol_color}❯ %f"
     
     print -Pn "\e]0;%~\a"

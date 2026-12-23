@@ -23,9 +23,28 @@ export PATH="$LHZSH_CONFIG_DIR/bin:$PATH"
 
 [[ -o interactive ]] && unsetopt monitor 2>/dev/null || true
 
+# Termux: the user is always u0_a<n> and the host localhost, so the prompt and
+# the greeting show the device instead, e.g. "Pixel 9" as pixel9. Set
+# LHZSH_DEVICE before sourcing this file to use another name.
+if [[ -z "$LHZSH_DEVICE" && "$PREFIX" == */com.termux/files/usr ]]; then
+    # Marketing names first: on many phones the model is just a part number.
+    for prop in ro.product.marketname ro.vendor.oplus.market.name ro.config.marketing_name ro.product.model; do
+        LHZSH_DEVICE="${(L)$(getprop "$prop" 2>/dev/null)}"
+        LHZSH_DEVICE="${LHZSH_DEVICE//[^a-z0-9-]/}"
+        [[ -n "$LHZSH_DEVICE" ]] && break
+    done
+    unset prop
+fi
+
 term_greeting(){
     echo ""
-    fastfetch -c "$LHZSH_CONFIG_DIR/fastfetch.jsonc"
+    if [[ -n "$LHZSH_DEVICE" ]]; then
+        sed -e "s/\"title\"/{\"type\":\"custom\",\"format\":\"$LHZSH_DEVICE\"}/" \
+            -e "s/\"separator\"/{\"type\":\"separator\",\"times\":${#LHZSH_DEVICE}}/" \
+            "$LHZSH_CONFIG_DIR/fastfetch.jsonc" | fastfetch -c -
+    else
+        fastfetch -c "$LHZSH_CONFIG_DIR/fastfetch.jsonc"
+    fi
     echo ""
     check_for_updates
 }
