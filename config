@@ -37,13 +37,16 @@ if [[ -z "$LHZSH_DEVICE" && "$PREFIX" == */com.termux/files/usr ]]; then
 fi
 
 term_greeting(){
+    # A machine may bring a logo of its own, as text with colour codes.
+    local -a logo
+    [[ -r /etc/fastfetch/logo ]] && logo=(--logo-type file --logo /etc/fastfetch/logo)
     echo ""
     if [[ -n "$LHZSH_DEVICE" ]]; then
         sed -e "s/\"title\"/{\"type\":\"custom\",\"format\":\"$LHZSH_DEVICE\"}/" \
             -e "s/\"separator\"/{\"type\":\"separator\",\"times\":${#LHZSH_DEVICE}}/" \
-            "$LHZSH_CONFIG_DIR/fastfetch.jsonc" | fastfetch -c -
+            "$LHZSH_CONFIG_DIR/fastfetch.jsonc" | fastfetch -c - $logo
     else
-        fastfetch -c "$LHZSH_CONFIG_DIR/fastfetch.jsonc"
+        fastfetch -c "$LHZSH_CONFIG_DIR/fastfetch.jsonc" $logo
     fi
     echo ""
     check_for_updates
